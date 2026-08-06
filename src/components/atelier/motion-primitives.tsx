@@ -97,17 +97,21 @@ export function MaskImage({
   eager?: boolean | undefined;
 }) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
     <motion.div
+      ref={ref}
       className={`overflow-hidden ${className ?? ""}`}
       {...(reduced
         ? {}
         : {
             initial: { clipPath: "inset(0 0 100% 0)" },
-            whileInView: { clipPath: "inset(0 0 0% 0)" },
+            animate: {
+              clipPath: inView ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
+            },
           })}
-      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 1.4, ease: EASE }}
     >
       <motion.img
@@ -117,10 +121,12 @@ export function MaskImage({
         height={height ?? 1500}
         loading={eager ? "eager" : "lazy"}
         className={`h-full w-full object-cover ${imgClassName ?? ""}`}
-        {...(reduced ? {} : { initial: { scale: 1.16 }, whileInView: { scale: 1 } })}
-        viewport={{ once: true, amount: 0.1 }}
+        {...(reduced
+          ? {}
+          : { initial: { scale: 1.16 }, animate: { scale: inView ? 1 : 1.16 } })}
         transition={{ duration: 1.8, ease: EASE }}
       />
     </motion.div>
   );
 }
+
