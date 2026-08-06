@@ -10,9 +10,9 @@ export function Reveal({
   className,
 }: {
   children: ReactNode;
-  delay?: number;
-  y?: number;
-  className?: string;
+  delay?: number | undefined;
+  y?: number | undefined;
+  className?: string | undefined;
 }) {
   const reduced = useReducedMotion();
   const anim = reduced
@@ -39,9 +39,9 @@ export function SplitText({
   as: Tag = "h2",
 }: {
   text: string;
-  className?: string;
-  delay?: number;
-  as?: "h1" | "h2" | "h3" | "p";
+  className?: string | undefined;
+  delay?: number | undefined;
+  as?: "h1" | "h2" | "h3" | "p" | undefined;
 }) {
   const reduced = useReducedMotion();
   const words = text.split(" ");
@@ -77,11 +77,11 @@ export function MaskImage({
 }: {
   src: string;
   alt: string;
-  className?: string;
-  imgClassName?: string;
-  width?: number;
-  height?: number;
-  eager?: boolean;
+  className?: string | undefined;
+  imgClassName?: string | undefined;
+  width?: number | undefined;
+  height?: number | undefined;
+  eager?: boolean | undefined;
 }) {
   const reduced = useReducedMotion();
 

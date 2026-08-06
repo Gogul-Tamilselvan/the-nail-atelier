@@ -40,7 +40,7 @@ export function Hero() {
             <span key={line} className="block overflow-hidden">
               <motion.span
                 className="block"
-                initial={reduced ? undefined : { y: "110%" }}
+                {...(reduced ? {} : { initial: { y: "110%" } })}
                 animate={{ y: "0%" }}
                 transition={{ duration: 1.2, delay: 1.6 + i * 0.12, ease: EASE }}
               >
@@ -79,7 +79,7 @@ export function Hero() {
       <div className="relative lg:h-screen lg:py-16">
         <motion.div
           className="relative h-[68vh] overflow-hidden lg:h-full"
-          initial={reduced ? undefined : { clipPath: "inset(100% 0 0 0)" }}
+          {...(reduced ? {} : { initial: { clipPath: "inset(100% 0 0 0)" } })}
           animate={{ clipPath: "inset(0% 0 0 0)" }}
           transition={{ duration: 1.6, delay: 1.5, ease: EASE }}
         >

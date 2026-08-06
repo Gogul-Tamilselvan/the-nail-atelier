@@ -9,9 +9,9 @@ export function MagneticLink({
   className,
 }: {
   children: ReactNode;
-  href?: string;
-  variant?: "dark" | "light" | "bare";
-  className?: string;
+  href?: string | undefined;
+  variant?: "dark" | "light" | "bare" | undefined;
+  className?: string | undefined;
 }) {
   const ref = useRef<HTMLAnchorElement>(null);
   const reduced = useReducedMotion();
