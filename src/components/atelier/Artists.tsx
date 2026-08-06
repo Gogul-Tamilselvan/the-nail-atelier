@@ -4,7 +4,7 @@ import artist3 from "@/assets/artist-3.jpg";
 import gallery1 from "@/assets/gallery-1.jpg";
 import gallery3 from "@/assets/gallery-3.jpg";
 import gallery6 from "@/assets/gallery-6.jpg";
-import { MaskImage, Reveal, SplitText } from "./motion-primitives";
+import { Reveal, SplitText } from "./motion-primitives";
 
 const artists = [
   {
