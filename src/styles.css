@@ -158,8 +158,51 @@
     border-color: var(--color-border);
   }
 
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  blockquote {
+    font-family: var(--font-display);
+    font-weight: 300;
+  }
+
+  ::selection {
+    background: var(--champagne);
+    color: var(--espresso);
   }
 }
+
+@utility label-xs {
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility hairline {
+  border-top: 1px solid var(--color-border);
+}
+
+@utility rose-rule {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--rosegold),
+    var(--champagne),
+    transparent
+  );
+}
+
