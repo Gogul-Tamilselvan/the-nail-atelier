@@ -53,14 +53,15 @@ export function Artists() {
             <Reveal key={a.name} delay={i * 0.1}>
               <article className="group">
                 <div className="relative aspect-[3/4] overflow-hidden">
-                  <MaskImage
+                  <img
                     src={a.portrait}
                     alt={`Portrait of ${a.name}`}
                     width={1008}
                     height={1408}
-                    className="h-full w-full"
-                    imgClassName="transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:opacity-0"
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-all duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] group-hover:opacity-0"
                   />
+
                   <img
                     src={a.work}
                     alt={`Work by ${a.name}`}
