@@ -15,11 +15,14 @@ export function Reveal({
   className?: string;
 }) {
   const reduced = useReducedMotion();
+  const anim = reduced
+    ? {}
+    : { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 } };
+
   return (
     <motion.div
-      className={className}
-      initial={reduced ? undefined : { opacity: 0, y }}
-      whileInView={reduced ? undefined : { opacity: 1, y: 0 }}
+      className={className ?? ""}
+      {...anim}
       viewport={{ once: true, margin: "-12%" }}
       transition={{ duration: 1.1, delay, ease: EASE }}
     >
@@ -49,8 +52,7 @@ export function SplitText({
         <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom">
           <motion.span
             className="inline-block"
-            initial={reduced ? undefined : { y: "110%" }}
-            whileInView={reduced ? undefined : { y: "0%" }}
+            {...(reduced ? {} : { initial: { y: "110%" }, whileInView: { y: "0%" } })}
             viewport={{ once: true, margin: "-10%" }}
             transition={{ duration: 1, delay: delay + i * 0.06, ease: EASE }}
           >
@@ -82,23 +84,27 @@ export function MaskImage({
   eager?: boolean;
 }) {
   const reduced = useReducedMotion();
+
   return (
     <motion.div
       className={`overflow-hidden ${className ?? ""}`}
-      initial={reduced ? undefined : { clipPath: "inset(0 0 100% 0)" }}
-      whileInView={reduced ? undefined : { clipPath: "inset(0 0 0% 0)" }}
+      {...(reduced
+        ? {}
+        : {
+            initial: { clipPath: "inset(0 0 100% 0)" },
+            whileInView: { clipPath: "inset(0 0 0% 0)" },
+          })}
       viewport={{ once: true, margin: "-8%" }}
       transition={{ duration: 1.4, ease: EASE }}
     >
       <motion.img
         src={src}
         alt={alt}
-        width={width}
-        height={height}
+        width={width ?? 1200}
+        height={height ?? 1500}
         loading={eager ? "eager" : "lazy"}
         className={`h-full w-full object-cover ${imgClassName ?? ""}`}
-        initial={reduced ? undefined : { scale: 1.16 }}
-        whileInView={reduced ? undefined : { scale: 1 }}
+        {...(reduced ? {} : { initial: { scale: 1.16 }, whileInView: { scale: 1 } })}
         viewport={{ once: true, margin: "-8%" }}
         transition={{ duration: 1.8, ease: EASE }}
       />

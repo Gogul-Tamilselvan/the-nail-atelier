@@ -30,7 +30,8 @@ export function MagneticLink({
     <motion.a
       ref={ref}
       href={href}
-      style={reduced ? undefined : { x: sx, y: sy }}
+      {...(reduced ? {} : { style: { x: sx, y: sy } })}
+
       onPointerMove={(e) => {
         if (reduced || !ref.current) return;
         const r = ref.current.getBoundingClientRect();
