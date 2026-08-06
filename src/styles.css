@@ -72,40 +72,51 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --radius: 0rem;
+
+  /* Atelier palette */
+  --ivory: oklch(0.973 0.004 84);
+  --sand: oklch(0.907 0.015 78);
+  --champagne: oklch(0.83 0.031 74);
+  --espresso: oklch(0.243 0.014 55);
+  --charcoal: oklch(0.191 0 0);
+  --rosegold: oklch(0.74 0.068 40);
+  --burgundy: oklch(0.343 0.099 15);
+
+  --background: var(--ivory);
+  --foreground: var(--espresso);
+  --card: oklch(0.988 0.003 84);
+  --card-foreground: var(--espresso);
+  --popover: var(--ivory);
+  --popover-foreground: var(--espresso);
+  --primary: var(--espresso);
+  --primary-foreground: var(--ivory);
+  --secondary: var(--sand);
+  --secondary-foreground: var(--espresso);
+  --muted: var(--sand);
+  --muted-foreground: oklch(0.52 0.016 62);
+  --accent: var(--champagne);
+  --accent-foreground: var(--espresso);
+  --destructive: oklch(0.5 0.14 22);
+  --destructive-foreground: var(--ivory);
+  --border: oklch(0.869 0.012 78);
+  --input: oklch(0.869 0.012 78);
+  --ring: var(--champagne);
+  --chart-1: var(--champagne);
+  --chart-2: var(--rosegold);
+  --chart-3: var(--espresso);
+  --chart-4: var(--sand);
+  --chart-5: var(--burgundy);
+  --sidebar: var(--ivory);
+  --sidebar-foreground: var(--espresso);
+  --sidebar-primary: var(--espresso);
+  --sidebar-primary-foreground: var(--ivory);
+  --sidebar-accent: var(--sand);
+  --sidebar-accent-foreground: var(--espresso);
+  --sidebar-border: oklch(0.869 0.012 78);
+  --sidebar-ring: var(--champagne);
 }
+
 
 .dark {
   --background: oklch(0.129 0.042 264.695);
