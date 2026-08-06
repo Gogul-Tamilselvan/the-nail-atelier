@@ -1,5 +1,6 @@
-import { motion, useReducedMotion } from "motion/react";
-import type { ReactNode } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import { useRef, type ReactNode } from "react";
+
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
