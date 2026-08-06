@@ -45,16 +45,21 @@ export function SplitText({
   as?: "h1" | "h2" | "h3" | "p" | undefined;
 }) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLElement>(null);
+  // The words sit inside overflow-hidden masks, so their own intersection rect
+  // is empty while hidden. Observe the heading itself instead.
+  const inView = useInView(ref, { once: true, amount: 0.15 });
   const words = text.split(" ");
 
   return (
-    <Tag className={className}>
+    <Tag ref={ref as never} className={className}>
       {words.map((word, i) => (
         <span key={`${word}-${i}`} className="inline-block overflow-hidden align-bottom">
           <motion.span
             className="inline-block"
-            {...(reduced ? {} : { initial: { y: "110%" }, whileInView: { y: "0%" } })}
-            viewport={{ once: true, amount: 0.2 }}
+            {...(reduced
+              ? {}
+              : { initial: { y: "110%" }, animate: inView ? { y: "0%" } : { y: "110%" } })}
             transition={{ duration: 1, delay: delay + i * 0.06, ease: EASE }}
           >
             {word}
@@ -64,6 +69,7 @@ export function SplitText({
       ))}
     </Tag>
   );
+
 }
 
 /** Image inside a mask that wipes open as it scrolls into view. */
