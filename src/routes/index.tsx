@@ -1,24 +1,56 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { Artists } from "@/components/atelier/Artists";
+import { BeforeAfter } from "@/components/atelier/BeforeAfter";
+import { BookingCta } from "@/components/atelier/BookingCta";
+import { Collections } from "@/components/atelier/Collections";
+import { CursorGlow } from "@/components/atelier/CursorGlow";
+import { Experience } from "@/components/atelier/Experience";
+import { Footer } from "@/components/atelier/Footer";
+import { Gallery } from "@/components/atelier/Gallery";
+import { Hero } from "@/components/atelier/Hero";
+import { Loader } from "@/components/atelier/Loader";
+import { Nav } from "@/components/atelier/Nav";
+import { Services } from "@/components/atelier/Services";
+import { SmoothScroll } from "@/components/atelier/SmoothScroll";
+import { Testimonials } from "@/components/atelier/Testimonials";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Lacque — Luxury Nail Atelier & Nail Couture Studio";
+const description =
+  "An editorial nail atelier where every manicure is crafted like wearable art. Collections, signature rituals, award-winning artists, and booking by appointment.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <Loader />
+      <SmoothScroll />
+      <CursorGlow />
+      <Nav />
+      <main>
+        <Hero />
+        <Collections />
+        <Services />
+        <Experience />
+        <Artists />
+        <BeforeAfter />
+        <Gallery />
+        <Testimonials />
+        <BookingCta />
+      </main>
+      <Footer />
+    </>
   );
 }
