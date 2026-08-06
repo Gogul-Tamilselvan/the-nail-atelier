@@ -111,26 +111,18 @@ export function MaskImage({
 
   return (
     <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
-      <div
-        className="h-full w-full overflow-hidden transition-[clip-path] duration-[1400ms] ease-[cubic-bezier(0.16,1,0.3,1)]"
-        style={
-          reduced
-            ? undefined
-            : { clipPath: inView ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)" }
-        }
-      >
-        <img
-          src={src}
-          alt={alt}
-          width={width ?? 1200}
-          height={height ?? 1500}
-          loading={eager ? "eager" : "lazy"}
-          className={`h-full w-full object-cover transition-transform duration-[1800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName ?? ""}`}
-          style={reduced ? undefined : { transform: inView ? "scale(1)" : "scale(1.16)" }}
-        />
-      </div>
+      <img
+        src={src}
+        alt={alt}
+        width={width ?? 1200}
+        height={height ?? 1500}
+        loading={eager ? "eager" : "lazy"}
+        className={`h-full w-full object-cover transition-transform duration-[1800ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${imgClassName ?? ""}`}
+        style={reduced ? undefined : { transform: inView ? "scale(1)" : "scale(1.08)" }}
+      />
     </div>
   );
+
 
 }
 
