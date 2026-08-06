@@ -98,9 +98,16 @@ export function MaskImage({
 }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
-  // Observe an unclipped wrapper: a closed clip-path empties the element's own
-  // intersection rect, which would deadlock the reveal.
-  const inView = useInView(ref, { once: true, amount: 0.1 });
+  // A closed clip-path empties the element's own intersection rect, so observe an
+  // unclipped wrapper — and open regardless shortly after mount as a safety net.
+  const seen = useInView(ref, { once: true, amount: 0.1 });
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setReady(true), 900);
+    return () => clearTimeout(t);
+  }, []);
+  const inView = seen || ready;
+
 
   return (
     <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
