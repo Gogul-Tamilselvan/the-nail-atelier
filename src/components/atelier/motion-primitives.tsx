@@ -16,21 +16,27 @@ export function Reveal({
   className?: string | undefined;
 }) {
   const reduced = useReducedMotion();
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.15 });
   const anim = reduced
     ? {}
-    : { initial: { opacity: 0, y }, whileInView: { opacity: 1, y: 0 } };
+    : {
+        initial: { opacity: 0, y },
+        animate: inView ? { opacity: 1, y: 0 } : { opacity: 0, y },
+      };
 
   return (
     <motion.div
+      ref={ref}
       className={className ?? ""}
       {...anim}
-      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 1.1, delay, ease: EASE }}
     >
       {children}
     </motion.div>
   );
 }
+
 
 /** Word-by-word display heading reveal. */
 export function SplitText({
