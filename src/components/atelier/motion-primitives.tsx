@@ -23,7 +23,7 @@ export function Reveal({
     <motion.div
       className={className ?? ""}
       {...anim}
-      viewport={{ once: true, margin: "-12%" }}
+      viewport={{ once: true, amount: 0.15 }}
       transition={{ duration: 1.1, delay, ease: EASE }}
     >
       {children}
@@ -53,7 +53,7 @@ export function SplitText({
           <motion.span
             className="inline-block"
             {...(reduced ? {} : { initial: { y: "110%" }, whileInView: { y: "0%" } })}
-            viewport={{ once: true, margin: "-10%" }}
+            viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1, delay: delay + i * 0.06, ease: EASE }}
           >
             {word}
@@ -94,7 +94,7 @@ export function MaskImage({
             initial: { clipPath: "inset(0 0 100% 0)" },
             whileInView: { clipPath: "inset(0 0 0% 0)" },
           })}
-      viewport={{ once: true, margin: "-8%" }}
+      viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 1.4, ease: EASE }}
     >
       <motion.img
@@ -105,7 +105,7 @@ export function MaskImage({
         loading={eager ? "eager" : "lazy"}
         className={`h-full w-full object-cover ${imgClassName ?? ""}`}
         {...(reduced ? {} : { initial: { scale: 1.16 }, whileInView: { scale: 1 } })}
-        viewport={{ once: true, margin: "-8%" }}
+        viewport={{ once: true, amount: 0.1 }}
         transition={{ duration: 1.8, ease: EASE }}
       />
     </motion.div>
