@@ -98,35 +98,39 @@ export function MaskImage({
 }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
+  // Observe an unclipped wrapper: a closed clip-path empties the element's own
+  // intersection rect, which would deadlock the reveal.
   const inView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
-    <motion.div
-      ref={ref}
-      className={`overflow-hidden ${className ?? ""}`}
-      {...(reduced
-        ? {}
-        : {
-            initial: { clipPath: "inset(0 0 100% 0)" },
-            animate: {
-              clipPath: inView ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
-            },
-          })}
-      transition={{ duration: 1.4, ease: EASE }}
-    >
-      <motion.img
-        src={src}
-        alt={alt}
-        width={width ?? 1200}
-        height={height ?? 1500}
-        loading={eager ? "eager" : "lazy"}
-        className={`h-full w-full object-cover ${imgClassName ?? ""}`}
+    <div ref={ref} className={`overflow-hidden ${className ?? ""}`}>
+      <motion.div
+        className="h-full w-full overflow-hidden"
         {...(reduced
           ? {}
-          : { initial: { scale: 1.16 }, animate: { scale: inView ? 1 : 1.16 } })}
-        transition={{ duration: 1.8, ease: EASE }}
-      />
-    </motion.div>
+          : {
+              initial: { clipPath: "inset(0 0 100% 0)" },
+              animate: {
+                clipPath: inView ? "inset(0 0 0% 0)" : "inset(0 0 100% 0)",
+              },
+            })}
+        transition={{ duration: 1.4, ease: EASE }}
+      >
+        <motion.img
+          src={src}
+          alt={alt}
+          width={width ?? 1200}
+          height={height ?? 1500}
+          loading={eager ? "eager" : "lazy"}
+          className={`h-full w-full object-cover ${imgClassName ?? ""}`}
+          {...(reduced
+            ? {}
+            : { initial: { scale: 1.16 }, animate: { scale: inView ? 1 : 1.16 } })}
+          transition={{ duration: 1.8, ease: EASE }}
+        />
+      </motion.div>
+    </div>
   );
 }
+
 
