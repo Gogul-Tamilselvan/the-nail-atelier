@@ -22,15 +22,12 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-colors duration-700 ${
-        solid ? "bg-ivory/85 backdrop-blur-xl" : ""
+        solid || open ? "bg-ivory/90 backdrop-blur-xl" : ""
       }`}
     >
       <div className="mx-auto grid max-w-[1600px] grid-cols-[minmax(0,1fr)_auto] items-center gap-6 px-6 py-6 md:grid-cols-3 md:px-12">
         <a href="#top" className="min-w-0">
-          <span className="block font-display text-xl leading-none tracking-[0.2em] uppercase">
-            Lacque
-          </span>
-          <span className="label-xs mt-1 block text-espresso/45">Nail Atelier</span>
+          <img src="/logo.png" alt="The Nail Atelier Logo" className={`h-16 md:h-20 w-auto object-contain transition-all duration-700 ${!solid && !open ? 'brightness-0 invert' : ''}`} />
         </a>
 
         <nav className="hidden justify-center gap-10 md:flex">
@@ -38,7 +35,9 @@ export function Nav() {
             <a
               key={l.href}
               href={l.href}
-              className="label-xs text-espresso/60 transition-colors duration-300 hover:text-espresso"
+              className={`label-xs transition-colors duration-300 ${
+                solid || open ? "text-espresso/60 hover:text-espresso" : "text-ivory/80 hover:text-ivory"
+              }`}
             >
               {l.label}
             </a>
@@ -48,7 +47,11 @@ export function Nav() {
         <div className="flex shrink-0 items-center justify-end gap-6">
           <a
             href="#booking"
-            className="label-xs hidden border-b border-espresso/30 pb-1 transition-colors duration-300 hover:border-espresso md:inline-block"
+            className={`label-xs hidden border-b pb-1 transition-colors duration-300 md:inline-block ${
+              solid || open 
+                ? "border-espresso/30 text-espresso hover:border-espresso" 
+                : "border-ivory/40 text-ivory/90 hover:border-ivory hover:text-ivory"
+            }`}
           >
             Book
           </a>
@@ -57,7 +60,9 @@ export function Nav() {
             aria-label="Toggle menu"
             aria-expanded={open}
             onClick={() => setOpen((v) => !v)}
-            className="label-xs md:hidden"
+            className={`label-xs md:hidden transition-colors duration-300 ${
+              solid || open ? "text-espresso" : "text-ivory"
+            }`}
           >
             {open ? "Close" : "Menu"}
           </button>

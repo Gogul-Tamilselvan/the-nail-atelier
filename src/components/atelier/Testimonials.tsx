@@ -1,4 +1,5 @@
 import { Reveal } from "./motion-primitives";
+import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from "@/components/ui/carousel";
 
 const stories = [
   {
@@ -27,24 +28,32 @@ export function Testimonials() {
           07 &nbsp;/&nbsp; Client Stories
         </p>
 
-        <div className="mt-16 space-y-24 lg:mt-28 lg:space-y-36">
-          {stories.map((s, i) => (
-            <Reveal key={s.name} delay={i * 0.05}>
-              <figure className="mx-auto max-w-3xl text-center">
-                <p className="label-xs text-champagne">★★★★★</p>
-                <blockquote className="mt-8 font-display text-[clamp(1.8rem,4.4vw,3.4rem)] leading-[1.12] tracking-[-0.01em] text-balance">
-                  &ldquo;{s.quote}&rdquo;
-                </blockquote>
-                <figcaption className="mt-10">
-                  <span className="mx-auto block h-px w-16 rose-rule" />
-                  <span className="label-xs mt-6 block text-espresso/55">{s.name}</span>
-                  <span className="mt-2 block text-[0.8rem] text-espresso/40">
-                    {s.detail}
-                  </span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
+        <div className="mt-16 lg:mt-28">
+          <Carousel className="w-full max-w-4xl mx-auto" opts={{ loop: true }}>
+            <CarouselContent>
+              {stories.map((s, i) => (
+                <CarouselItem key={s.name}>
+                  <Reveal delay={0.1}>
+                    <figure className="mx-auto max-w-3xl text-center pb-8 pt-4">
+                      <p className="label-xs text-champagne">★★★★★</p>
+                      <blockquote className="mt-8 font-display text-[clamp(1.8rem,4.4vw,3.4rem)] leading-[1.12] tracking-[-0.01em] text-balance">
+                        &ldquo;{s.quote}&rdquo;
+                      </blockquote>
+                      <figcaption className="mt-10">
+                        <span className="mx-auto block h-px w-16 rose-rule" />
+                        <span className="label-xs mt-6 block text-espresso/55">{s.name}</span>
+                        <span className="mt-2 block text-[0.8rem] text-espresso/40">
+                          {s.detail}
+                        </span>
+                      </figcaption>
+                    </figure>
+                  </Reveal>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            <CarouselPrevious className="hidden md:flex text-espresso border-espresso/20 hover:bg-espresso hover:text-ivory" />
+            <CarouselNext className="hidden md:flex text-espresso border-espresso/20 hover:bg-espresso hover:text-ivory" />
+          </Carousel>
         </div>
       </div>
     </section>

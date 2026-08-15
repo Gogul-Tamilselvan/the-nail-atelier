@@ -4,8 +4,7 @@ export function Footer() {
       <div className="mx-auto max-w-[1500px]">
         <div className="grid grid-cols-1 gap-14 border-t border-ivory/15 pt-14 md:grid-cols-4">
           <div>
-            <p className="font-display text-2xl tracking-[0.2em] uppercase">Lacque</p>
-            <p className="label-xs mt-2 text-ivory/40">Nail Atelier</p>
+            <img src="/logo.png" alt="The Nail Atelier Logo" className="h-16 md:h-20 w-auto object-contain" />
             <p className="mt-6 max-w-xs text-[0.85rem] leading-relaxed text-ivory/55">
               Handcrafted nail couture, one client at a time.
             </p>
